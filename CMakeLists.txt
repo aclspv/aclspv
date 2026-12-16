@@ -58,12 +58,6 @@ add_subdirectory(${ae2f_CoreScript_Wh} ${ae2f_BinRoot}/ae2f/CoreScript)
 # This project is GPLv3. aclspv::essential keeps its own license; the LLVM
 # exception is what makes linking it with GPLv3 code acceptable, so its
 # notice is preserved verbatim alongside the GPLv3 text in LICENSE.
-#
-# The exception is located in this order:
-#   1. an aclspv::essential target defined by a parent project
-#   2. an installed aclspv::essential (find_package(essential))
-#   3. a checkout next to this tree (${aclspv_essential_source})
-#   4. a clone of ${aclspv_essential_git_repo} into ${ae2f_BinRoot}/_deps/essential
 # ---------------------------------------------------------------------------
 ae2f_CoreLibFetch(aclspv essential master)
 
