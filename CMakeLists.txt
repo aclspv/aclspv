@@ -65,39 +65,7 @@ add_subdirectory(${ae2f_CoreScript_Wh} ${ae2f_BinRoot}/ae2f/CoreScript)
 #   3. a checkout next to this tree (${aclspv_essential_source})
 #   4. a clone of ${aclspv_essential_git_repo} into ${ae2f_BinRoot}/_deps/essential
 # ---------------------------------------------------------------------------
-set(aclspv_essential_source    ${ae2f_ProjRoot}/../essential CACHE PATH "Path to aclspv/essential source checkout")
-set(aclspv_essential_git_repo  ${ae2f_host}/aclspv/essential CACHE STRING "Repository to fetch aclspv::essential from")
-set(aclspv_essential_git_tag   master CACHE STRING "Tag of aclspv::essential to fetch")
-set(aclspv_essential_dir "" CACHE PATH "Resolved aclspv/essential source directory")
-
-if(NOT TARGET aclspv::essential)
-	find_package(essential QUIET)
-endif()
-
-if(NOT TARGET aclspv::essential)
-	if(EXISTS ${aclspv_essential_source}/CMakeLists.txt)
-		set(aclspv_essential_dir ${aclspv_essential_source})
-	else()
-		set(aclspv_essential_dir ${ae2f_BinRoot}/_deps/essential)
-		if(NOT EXISTS ${aclspv_essential_dir}/CMakeLists.txt)
-			execute_process(
-				COMMAND git clone --depth 1 --branch ${aclspv_essential_git_tag}
-				${aclspv_essential_git_repo} ${aclspv_essential_dir}
-				RESULT_VARIABLE aclspv_essential_clone_result
-				)
-			if(aclspv_essential_clone_result)
-				message(FATAL_ERROR "failed to fetch aclspv::essential from ${aclspv_essential_git_repo}: ${aclspv_essential_clone_result}")
-			endif()
-		endif()
-	endif()
-
-	add_subdirectory(${aclspv_essential_dir} ${ae2f_BinRoot}/ae2f/essential EXCLUDE_FROM_ALL)
-endif()
-
-if(NOT TARGET aclspv::essential)
-	message(FATAL_ERROR "aclspv::essential target was not provided by '${aclspv_essential_dir}'")
-endif()
-
+ae2f_CoreLibFetch(aclspv essential master)
 
 file(GLOB_RECURSE app app/*)
 file(GLOB_RECURSE lib lib/*)
