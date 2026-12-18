@@ -19,7 +19,7 @@
 cmake_minimum_required(VERSION 3.10)
 enable_testing()
 
-project(aclspv VERSION 0)
+project(aclspv::aclspv VERSION 0)
 
 set(ae2f_ProjRoot ${CMAKE_CURRENT_SOURCE_DIR} CACHE STRING "Tree root for project")
 set(ae2f_BinRoot ${CMAKE_CURRENT_BINARY_DIR} CACHE STRING "Tree root for project")
@@ -50,23 +50,13 @@ else()
 	endif()
 endif()
 
-add_subdirectory(${ae2f_CoreScript_Wh} ${ae2f_BinRoot}/ae2f/CoreScript)
+if(NOT TARGET ae2f::CoreScript)
+	add_subdirectory(${ae2f_CoreScript_Wh} ${ae2f_BinRoot}/${ae2f_submod}/ae2f/CoreScript)
+endif()
 
-# ---------------------------------------------------------------------------
-# aclspv::essential -- Apache-2.0 WITH LLVM-exception.
-#
-# This project is GPLv3. aclspv::essential keeps its own license; the LLVM
-# exception is what makes linking it with GPLv3 code acceptable, so its
-# notice is preserved verbatim alongside the GPLv3 text in LICENSE.
-# ---------------------------------------------------------------------------
-ae2f_CoreLibFetch(aclspv essential master)
+ae2f_CoreLibFetch(aclspv acli master)
 
-file(GLOB_RECURSE app app/*)
-file(GLOB_RECURSE lib lib/*)
-
-add_library(aclspv-cli ${lib})
+file(GLOB_RECURSE app ${PROJECT_SOURCE_DIR}/app/*)
 add_executable(aclspv ${app})
-
-target_include_directories(aclspv-cli PUBLIC inc)
-target_link_libraries(aclspv-cli PUBLIC aclspv::essential)
-target_link_libraries(aclspv PRIVATE aclspv-cli)
+target_link_libraries(aclspv PRIVATE aclspv::acli)
+target_include_directories(aclspv PRIVATE ${PROJECT_SOURCE_DIR}/app)
